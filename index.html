@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joyas de Lujo — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="login-page">
+    <div class="card" role="main">
+      <h1 class="logo">Joyas de Lujo</h1>
+      <p class="subtitle">Accede a tu cuenta</p>
+
+      <form id="loginForm" action="#" method="post" novalidate>
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" autocomplete="username" required value="Joyas de Lujo">
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const correctUser = 'Joyas de Lujo';
+      const correctPass = 'UNIR2026';
+      document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const u = document.getElementById('username').value.trim();
+        const p = document.getElementById('password').value;
+        if(!u || !p){
+          alert('Por favor completa usuario y contraseña.');
+          return;
+        }
+        if(u === correctUser && p === correctPass){
+          window.location.href = 'welcome.html';
+          return;
+        }
+        alert('Usuario o contraseña incorrectos.');
+      });
+    })();
+  </script>
+</body>
+</html>
